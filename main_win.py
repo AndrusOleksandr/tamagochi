@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import (QApplication, QWidget, QLabel, QPushButton, QLineEd
 from instr import *
 from mystyles import STYLESHEET
 from pet import Pet
+from game_win import GameWin
 
 
 class MainWin(QWidget):
@@ -65,6 +66,24 @@ class MainWin(QWidget):
         self.main_line.addWidget(self.btn_start, alignment=Qt.AlignCenter)
         self.setLayout(self.main_line)
 
+    def next_click(self):
+        name = self.line_name.text().strip()
+        if name == '':
+            QMessageBox.warning(self, txt_error_title, txt_error_name)
+            return
+
+        color = 'green'
+        for btn in self.color_buttons:
+            if btn.isChecked():
+                color = btn.color_code
+
+        pet = Pet(name, color)
+        self.hide()
+        self,gw = GameWin(pet, self)
+
+    def connects(self):
+        self.btn_start.clicked.connect(self.next_click)
+        self.line_name.returnPressed.connect(self.next_click)
 
 
 QApplication.setAttribute(Qt.AA_EnableHighDpiScaling, True)
